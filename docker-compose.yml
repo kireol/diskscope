@@ -1,0 +1,33 @@
+# DiskScope - docker compose up -d --build
+#
+# Every directory mounted under /roots is added as a filesystem root on first
+# start (roots can be changed later in Settings). Mount read-only (:ro) unless
+# you want DiskScope to be able to delete/rename/move/copy files there - see
+# README "Read-only vs read/write mounts".
+
+services:
+  diskscope:
+    build: .
+    image: diskscope:latest
+    container_name: diskscope
+    restart: unless-stopped
+    ports:
+      - "${DISKSCOPE_PUBLISH:-8080}:8080"
+    # Run as the owner of your files if it is not UID/GID 1000:
+    # user: "1000:1000"
+    environment:
+      DISKSCOPE_LOG_LEVEL: ${DISKSCOPE_LOG_LEVEL:-INFO}
+      DISKSCOPE_AUTH_ENABLED: ${DISKSCOPE_AUTH_ENABLED:-false}
+      DISKSCOPE_ADMIN_USERNAME: ${DISKSCOPE_ADMIN_USERNAME:-}
+      DISKSCOPE_ADMIN_PASSWORD: ${DISKSCOPE_ADMIN_PASSWORD:-}
+      DISKSCOPE_SECURE_COOKIES: ${DISKSCOPE_SECURE_COOKIES:-false}
+      DISKSCOPE_SCAN_INTERVAL: ${DISKSCOPE_SCAN_INTERVAL:-3600}
+      DISKSCOPE_ALLOWED_HOSTS: ${DISKSCOPE_ALLOWED_HOSTS:-*}
+    volumes:
+      - diskscope_data:/data
+      - /mnt/storage:/roots/storage:ro
+      # - /mnt/backups:/roots/backups:ro
+      # - /srv/media:/roots/media        # read-write: enables file operations if allowed in Settings
+
+volumes:
+  diskscope_data:

@@ -1,0 +1,20 @@
+[Unit]
+Description=DiskScope scanner (runs queued and scheduled scans)
+Wants=network-online.target remote-fs.target
+After=network-online.target remote-fs.target
+
+[Service]
+WorkingDirectory=%h/projects/diskscope/backend
+Environment=DISKSCOPE_DATA_DIR=%h/projects/diskscope/data
+Environment=DISKSCOPE_LOG_FORMAT=text
+ExecStart=%h/projects/diskscope/backend/.venv/bin/python -m app.cli scanner
+Restart=on-failure
+RestartSec=10
+# Stopping cancels the running scan and puts it back in the queue; it resumes on the next start.
+TimeoutStopSec=60
+# Scanning is background work: stay out of the way of interactive services.
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=default.target

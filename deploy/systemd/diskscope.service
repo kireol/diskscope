@@ -1,0 +1,21 @@
+[Unit]
+Description=DiskScope disk-usage analyzer (web UI and API)
+Wants=network-online.target remote-fs.target diskscope-scanner.service
+After=network-online.target remote-fs.target
+
+[Service]
+WorkingDirectory=%h/projects/diskscope/backend
+Environment=DISKSCOPE_DATA_DIR=%h/projects/diskscope/data
+Environment=DISKSCOPE_HOST=0.0.0.0
+Environment=DISKSCOPE_PORT=8090
+Environment=DISKSCOPE_AUTH_ENABLED=true
+Environment=DISKSCOPE_ROOTS_DIR=
+Environment=DISKSCOPE_LOG_FORMAT=text
+# Scans run in diskscope-scanner.service; this process only queues them.
+Environment=DISKSCOPE_SCANNER_MODE=external
+ExecStart=%h/projects/diskscope/backend/.venv/bin/python -m app.cli serve
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

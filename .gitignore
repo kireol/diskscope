@@ -1,0 +1,15 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+frontend/dist/
+backend/app/static/
+data/
+*.db
+*.db-shm
+*.db-wal
+.env
+*.log
+admin-credentials.txt

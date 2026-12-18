@@ -17,6 +17,7 @@ import { actions, useApp } from "../stores/appStore";
 import type { BrowseResult, Entry, Root, SortKey } from "../types/api";
 import { formatBytes, formatCount } from "../utils/format";
 import { navigate } from "../utils/route";
+import { CopyButton } from "../components/CopyButton";
 
 const SORT_CYCLE: SortKey[] = ["size", "name", "files", "mtime", "items", "type"];
 const SORT_LABELS: Record<SortKey, string> = {
@@ -317,6 +318,7 @@ export function BrowsePage({ root, dirId, focus }: Props) {
         <div className="root-title">
           <h1>{root.name}</h1>
           <code className="root-path">{root.path}</code>
+          <CopyButton text={root.path} />
           {!root.allow_writes && (
             <span className="badge" title="File operations are disabled for this root">
               read-only
@@ -351,6 +353,7 @@ export function BrowsePage({ root, dirId, focus }: Props) {
             <div className="path-line">
               <span className="path-label">Path:</span>
               <Breadcrumbs rootId={root.id} rootName={root.name} crumbs={data.breadcrumbs} />
+              <CopyButton text={data.path} />
             </div>
             <div className="toolbar-actions">
               <label className="inline">

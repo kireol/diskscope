@@ -5,6 +5,7 @@ import type { EntryDetails } from "../../types/api";
 import { formatBytes, formatCount, formatDate } from "../../utils/format";
 import { navigate } from "../../utils/route";
 import { Modal } from "./Modal";
+import { CopyButton } from "../CopyButton";
 
 function modeString(mode: number | null): string {
   if (mode === null) return "--";
@@ -27,7 +28,7 @@ export function InfoDialog({ entryId, onClose }: { entryId: number; onClose: () 
         <dl className="details">
           <dt>Path</dt>
           <dd>
-            <code>{d.path}</code>
+            <code>{d.path}</code> <CopyButton text={d.path} />
           </dd>
           <dt>Type</dt>
           <dd>{d.type}{d.ext ? ` (.${d.ext})` : ""}</dd>

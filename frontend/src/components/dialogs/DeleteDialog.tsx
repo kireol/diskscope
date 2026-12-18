@@ -4,6 +4,7 @@ import { actions } from "../../stores/appStore";
 import type { Entry } from "../../types/api";
 import { formatBytes, formatCount } from "../../utils/format";
 import { Modal } from "./Modal";
+import { CopyButton } from "../CopyButton";
 
 interface Props {
   entries: Entry[];
@@ -70,7 +71,8 @@ export function DeleteDialog({ entries, dirPath, onClose, onDone }: Props) {
             <code>
               {base}/{e.name}
               {e.type === "dir" ? "/" : ""}
-            </code>{" "}
+            </code>
+            <CopyButton text={`${base}/${e.name}`} />{" "}
             <span className="muted">
               {e.type === "dir"
                 ? `${formatBytes(e.total_size)}, ${formatCount(e.file_count)} file${e.file_count === 1 ? "" : "s"}`

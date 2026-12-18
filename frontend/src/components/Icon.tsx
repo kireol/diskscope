@@ -1,5 +1,6 @@
 /** Small inline SVG icons (no dependency on emoji fonts being installed). */
-export type IconName = "dir" | "file" | "link" | "lock" | "other" | "up" | "refresh" | "gear" | "search";
+export type IconName =
+  "dir" | "file" | "link" | "lock" | "other" | "up" | "refresh" | "gear" | "search" | "copy" | "check";
 
 const PATHS: Record<IconName, string> = {
   dir: "M1.5 3.5A1 1 0 0 1 2.5 2.5h3.6l1.5 1.5h5.9a1 1 0 0 1 1 1v7.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z",
@@ -11,6 +12,8 @@ const PATHS: Record<IconName, string> = {
   refresh: "M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2v3.5H10",
   gear: "M8 5.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M8 1v2.2M8 12.8V15M1 8h2.2M12.8 8H15M3 3l1.6 1.6M11.4 11.4L13 13M13 3l-1.6 1.6M4.6 11.4L3 13",
   search: "M7 2.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9M10.3 10.3L14 14",
+  copy: "M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3",
+  check: "M3 8.5l3 3 7-7",
 };
 
 export function Icon({ name, className = "" }: { name: IconName; className?: string }) {

@@ -5,6 +5,7 @@ import type { BrowseResult, Entry } from "../../types/api";
 import { Icon } from "../Icon";
 import { validateName } from "./NameDialog";
 import { Modal } from "./Modal";
+import { CopyButton } from "../CopyButton";
 
 interface Props {
   mode: "copy" | "move";
@@ -114,7 +115,7 @@ export function TransferDialog({ mode, entries, sourceRootId, initialDirId = nul
           </label>
           <div className="picker">
             <div className="picker-path">
-              <strong>{rootName}</strong> {destPath}
+              <strong>{rootName}</strong> {destPath} {listing && <CopyButton text={listing.path} />}
             </div>
             <ul className="picker-list" role="listbox" aria-label="Destination folders">
               {listing?.dir?.parent_id !== null && listing?.dir && (

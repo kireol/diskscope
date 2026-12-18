@@ -2,6 +2,7 @@ import { api } from "../api/client";
 import { actions } from "../stores/appStore";
 import type { Root } from "../types/api";
 import { formatBytes, formatCount, formatDuration } from "../utils/format";
+import { CopyButton } from "./CopyButton";
 
 function ProgressBar({ pct }: { pct: number | null }) {
   if (pct === null) {
@@ -67,7 +68,7 @@ export function ScanBanner({ root }: { root: Root }) {
         )}
         {p && (
           <div className="scan-path" title={p.current_path}>
-            Current path: {p.current_path}
+            <CopyButton text={p.current_path} /> Current path: {p.current_path}
           </div>
         )}
       </div>

@@ -7,6 +7,7 @@ import { actions, useApp } from "../stores/appStore";
 import type { Root, RootStats, ScanHistoryItem, SearchItem, Settings, User } from "../types/api";
 import { formatAgo, formatBytes, formatCount, formatDateTime, formatDuration, formatIn, formatInterval, percent } from "../utils/format";
 import { navigate } from "../utils/route";
+import { CopyButton } from "../components/CopyButton";
 
 const STATUS_LABEL: Record<string, string> = {
   never: "Not scanned",
@@ -61,6 +62,7 @@ function RootRow({ root }: { root: Root }) {
       </td>
       <td>
         <input aria-label="Root path" value={path} onChange={(e) => setPath(e.target.value)} className="mono" />
+        <CopyButton text={path} />
       </td>
       <td className="center">
         <input
@@ -566,7 +568,8 @@ function RootInsights() {
                         title={f.path}
                       >
                         {f.path}
-                      </a>
+                      </a>{" "}
+                      <CopyButton text={f.path} />
                     </td>
                     <td className="num">{formatBytes(f.total_size)}</td>
                   </tr>
@@ -582,7 +585,7 @@ function RootInsights() {
           <ul className="error-list">
             {errors.items.map((e) => (
               <li key={e.id}>
-                <EntryName entry={e} /> <code className="muted">{e.path}</code>
+                <EntryName entry={e} /> <code className="muted">{e.path}</code> <CopyButton text={e.path} />
               </li>
             ))}
           </ul>

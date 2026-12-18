@@ -1244,3 +1244,18 @@ label.block {
     transition: none !important;
   }
 }
+.copy-btn {
+  padding: 0 4px;
+  line-height: 1;
+  color: var(--fg-3);
+  cursor: pointer;
+  vertical-align: baseline;
+  flex: none;
+}
+.copy-btn:hover,
+.copy-btn:focus-visible {
+  color: var(--accent);
+}
+.copy-btn.copied {
+  color: var(--accent);
+}

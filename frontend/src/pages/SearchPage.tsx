@@ -6,6 +6,7 @@ import { useApp } from "../stores/appStore";
 import type { SearchItem, SearchResult } from "../types/api";
 import { formatBytes, formatCount, formatDate } from "../utils/format";
 import { navigate } from "../utils/route";
+import { CopyButton } from "../components/CopyButton";
 
 const PAGE = 100;
 
@@ -177,6 +178,7 @@ export function SearchPage({ q, rootId, cs }: Props) {
                   <td className="c-size">{item.type === "link" ? "--" : formatBytes(item.total_size)}</td>
                   <td className="c-path" title={item.path}>
                     {rootId === null && <span className="muted">{item.root_name}: </span>}
+                    <CopyButton text={item.path} />
                     {item.path}
                   </td>
                   <td className="c-mtime">{formatDate(item.mtime)}</td>
